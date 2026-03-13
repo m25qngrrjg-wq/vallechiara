@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vallechiara - Pellegrini di Luce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #d4af37;
+            --dark-forest: #0d2818;
+            --forest-green: #1a4d2e;
+            --light-gold: #f4e4c1;
+            --bronze: #8b5a3c;
+            --night-blue: #0a1929;
+            --accent-green: #2d8659;
+            --pale-cream: #f5f1e8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(135deg, var(--night-blue) 0%, var(--dark-forest) 50%, var(--night-blue) 100%);
+            color: var(--pale-cream);
+            line-height: 1.8;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(45, 134, 89, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, rgba(13, 40, 24, 0.95) 0%, rgba(26, 77, 46, 0.85) 100%);
+            border-bottom: 3px solid var(--primary-gold);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '✦ ✦ ✦';
+            position: absolute;
+            top: 1rem;
+            width: 100%;
+            letter-spacing: 2rem;
+            color: var(--primary-gold);
+            opacity: 0.5;
+            font-size: 1.2rem;
+        }
+
+        header::after {
+            content: '✦ ✦ ✦';
+            position: absolute;
+            bottom: 1rem;
+            width: 100%;
+            letter-spacing: 2rem;
+            color: var(--primary-gold);
+            opacity: 0.5;
+            font-size: 1.2rem;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--light-gold);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            color: var(--accent-green);
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-top: 1rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(13, 40, 24, 0.9);
+            border-bottom: 2px solid var(--primary-gold);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--light-gold);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, rgba(45, 134, 89, 0.3) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border: 2px solid var(--primary-gold);
+            border-radius: 8px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            opacity: 0.5;
+        }
+
+        .section-header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-number {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-gold);
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: var(--light-gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .section-header p {
+            color: var(--pale-cream);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--primary-gold);
+            margin: 2rem 0 1.5rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-gold);
+            letter-spacing: 2px;
+        }
+
+        .subtitle-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--light-gold);
+            margin: 2rem 0 1rem 0;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: rgba(26, 77, 46, 0.5);
+            border: 1px solid var(--primary-gold);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: rgba(45, 134, 89, 0.6);
+            border-color: var(--light-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            color: var(--pale-cream);
+            line-height: 1.8;
+        }
+
+        .map {
+            background: rgba(10, 25, 41, 0.8);
+            border: 2px solid var(--primary-gold);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .narrative {
+            background: rgba(212, 175, 55, 0.15);
+            border: 2px solid var(--primary-gold);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--light-gold);
+            line-height: 2;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .list {
+            list-style: none;
+            color: var(--pale-cream);
+        }
+
+        .list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--primary-gold);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 3rem 0;
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            letter-spacing: 2rem;
+        }
+
+        .expandable {
+            background: rgba(26, 77, 46, 0.5);
+            border: 1px solid var(--accent-green);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .expandable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: rgba(45, 134, 89, 0.4);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            color: var(--primary-gold);
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .expandable-header:hover {
+            background: rgba(45, 134, 89, 0.6);
+            border-left: 4px solid var(--primary-gold);
+            padding-left: 1.25rem;
+        }
+
+        .expandable-icon {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+            margin-right: 0.75rem;
+        }
+
+        .expandable.active .expandable-icon {
+            transform: rotate(180deg);
+        }
+
+        .expandable-body {
+            display: none;
+            padding: 2rem;
+            background: rgba(13, 40, 24, 0.8);
+            color: var(--pale-cream);
+            border-top: 1px solid var(--accent-green);
+            line-height: 1.8;
+        }
+
+        .expandable.active .expandable-body {
+            display: block;
+        }
+
+        footer {
+            background: linear-gradient(180deg, rgba(13, 40, 24, 0.95) 0%, rgba(10, 25, 41, 0.98) 100%);
+            border-top: 3px solid var(--primary-gold);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+
+        footer p {
+            color: var(--light-gold);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-divider {
+            color: var(--primary-gold);
+            letter-spacing: 2rem;
+            margin: 1rem 0;
+            font-size: 1.3rem;
+        }
+
+        footer .quote {
+            font-style: italic;
+            color: var(--accent-green);
+            margin-top: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .highlight {
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            .title {
+                font-size: 1.8rem;
+            }
+            nav {
+                gap: 1rem;
+            }
+            nav a {
+                padding: 0.4rem 1rem;
+                font-size: 0.95rem;
+            }
+            .section-header {
+                padding: 1.5rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .main-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <header>
+            <h1>VALLECHIARA</h1>
+            <div class="subtitle">Pellegrini di Luce</div>
+            <p class="tagline">Un viaggio verso la speranza e la redenzione</p>
+        </header>
+
+        <nav>
+            <a href="#scene1" onclick="showScene(0)" class="nav-link active">L'Arrivo</a>
+            <a href="#scene2" onclick="showScene(1)" class="nav-link">La Costruzione</a>
+            <a href="#scene3" onclick="showScene(2)" class="nav-link">L'Incontro</a>
+            <a href="#scene4" onclick="showScene(3)" class="nav-link">La Redenzione</a>
+        </nav>
+
+        <div class="main-container">
+
+            <!-- SCENA 1: L'ARRIVO -->
+            <div id="scene1" class="section active">
+                <div class="section-header">
+                    <div class="section-number">Il Vostro Cammino Inizia</div>
+                    <h2>L'Arrivo a Vallechiara</h2>
+                    <p>Una strada polverosa vi porta verso il villaggio di Vallechiara. L'aria è densa di fumo. Le case bruciate, i campi devastati. Pochi villagers rimangono, i loro sguardi pieni di disperazione.</p>
+                </div>
+
+                <h3 class="title">Il Villaggio di Vallechiara</h3>
+                <p>Vallechiara sorge in una valle fertile circondata da boschi antichi. Per generazioni, gli abitanti hanno vissuto in pace e semplicità, in armonia con la natura circostante. Le case sono costruite in legno e pietra, comode e accoglienti, con orti fiorenti e un grande mulino che scorre lungo il fiume.</p>
+                
+                <p style="margin-top: 1.5rem;">Ma ora il villaggio giace in rovina.</p>
+
+                <div class="map">╔══════════════════════════════════════════════════════════════╗
+║                    VALLECHIARA - IL VILLAGGIO                ║
+╠══════════════════════════════════════════════════════════════╣
+║                                                              ║
+║                    ░░░  FORESTA NORD  ░░░                   ║
+║                                                              ║
+║         [Casa 1]  [Casa 2]  [Casa 3]                         ║
+║              \        |        /                             ║
+║               \  [CHIESA]  /                                 ║
+║                \    |    /                                   ║
+║    [MULINO] ════════╬════════════════ Fiume                  ║
+║                     |                                        ║
+║         [Casa 4]  [PIAZZA]  [Casa 5]                         ║
+║              /        |        \\                             ║
+║             /    [Orti]    \\                                 ║
+║                                                              ║
+║                    ░░░  FORESTA SUD  ░░░                     ║
+║                                                              ║
+║              ~~~~ CASCATA DELLA MEMORIA ~~~~                 ║
+║                   (nel Bosco Profondo)                       ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝</div>
+
+                <h3 class="subtitle-text">Chi Incontrate</h3>
+                
+                <div class="card">
+                    <div class="card-title">La Guida del Villaggio</div>
+                    <p>Un anziano/a saggio/a, il sindaco del villaggio. Porta i segni del dolore sulle spalle, ma una forza interiore ancora brilla negli occhi. Vi accoglie con dignità.</p>
+                    <p style="margin-top: 1rem;"><span class="highlight">"Benvenuti, pellegrini. Il villaggio ha disperato bisogno di aiuto... non per combattere, ma per guarire. Una guarigione che viene dal cuore."</span></p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">L'Artigiano Costruttore</div>
+                    <p>Un costruttore pragmatico con mani nodose dal lavoro e vestiti sporchi di fumo. È stanco, ma la volontà di ricostruire arde ancora in lui.</p>
+                    <p style="margin-top: 1rem;"><span class="highlight">"L'Artigiano della Forgia... è nascosto nel Bosco Profondo. Ma non è un nemico da combattere. È una persona spezzata dal dolore."</span></p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Il/La Giovane Testimone</div>
+                    <p>Un giovane orfano/a con occhi intelligenti pieni di paura. È la persona che ama di più l'Artigiano della Forgia, e conosce il suo dolore meglio di chiunque altro.</p>
+                    <p style="margin-top: 1rem;"><span class="highlight">"Mi piacerebbe... aiutarvi ad aiutarlo. So che dentro ha ancora amore. So che può tornare a noi."</span></p>
+                </div>
+
+                <h3 class="subtitle-text">Il Vostro Compito</h3>
+                <div class="narrative">
+                    Non dovete sconfiggere l'Artigiano della Forgia. Dovete guarirlo. Dovete riportarlo alla ragione, guarire il cuore spezzato che lo/la consuma. E insieme ai villagers, dovete ricostruire non solo le strutture, ma la speranza stessa.
+                </div>
+            </div>
+
+            <!-- SCENA 2: LA COSTRUZIONE -->
+            <div id="scene2" class="section">
+                <div class="section-header">
+                    <div class="section-number">La Prova della Speranza</div>
+                    <h2>La Costruzione</h2>
+                    <p>I pellegrini lavorano insieme ai villagers per ricostruire il villaggio. Ogni mattone posato è un atto di speranza. Ogni struttura completata rafforza il cuore della comunità.</p>
+                </div>
+
+                <h3 class="title">Dove Cominciare?</h3>
+                <p>Il villaggio vi offre scelte. Quali strutture ricostruire per primo? Ogni edificio ha significato e insegna qualcosa diverso sul cammino verso la guarigione.</p>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">La Casa dell'Artigiano della Forgia</div>
+                        <p>Bruciata quasi completamente. Riparare questa casa significa dire all'Artigiano: "C'è ancora un posto per te qui. Sei ancora parte di noi."</p>
+                        <p style="margin-top: 1rem; color: var(--accent-green); font-style: italic;">Un atto di riconciliazione profonda.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Il Mulino del Villaggio</div>
+                        <p>Centro economico e vitale del villaggio. Ripararlo significa dire: "Possiamo ricominciare. Il futuro è ancora possibile."</p>
+                        <p style="margin-top: 1rem; color: var(--accent-green); font-style: italic;">Un monumento alla resilienza.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">L'Orto Comunitario</div>
+                        <p>Simbolo di fertilità, nuova vita e rinascita. Coltivare insieme riunisce il villaggio intorno a un atto di creazione.</p>
+                        <p style="margin-top: 1rem; color: var(--accent-green); font-style: italic;">La speranza che cresce dalla terra.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">La Cappella della Memoria</div>
+                        <p>Non è un edificio ordinario, ma uno spazio sacro dove commemorare la Persona Amata. Qui il villaggio può piangere, ricordare, e infine guarire.</p>
+                        <p style="margin-top: 1rem; color: var(--accent-green); font-style: italic;">Un luogo per il dolore trasformato.</p>
+                    </div>
+                </div>
+
+                <h3 class="subtitle-text">Un Momento Toccante</h3>
+                <div class="narrative">
+                    A metà della giornata, mentre lavorate sotto il sole, vedete una figura ombra tra gli alberi. È l'Artigiano della Forgia, che osserva da lontano. Il suo sguardo è tormentato, come se una parte di lui desideri tornare. Il giovane testimone sussurra: "Sta guardando... sta cominciando a dubitare della sua disperazione."
+                </div>
+            </div>
+
+            <!-- SCENA 3: L'INCONTRO -->
+            <div id="scene3" class="section">
+                <div class="section-header">
+                    <div class="section-number">Il Momento della Verità</div>
+                    <h2>L'Incontro Cruciale</h2>
+                    <p>Dovete trovare l'Artigiano della Forgia nel Bosco Profondo e incontrarlo faccia a faccia. Questo non è uno scontro da combattere, ma un incontro di cuori spezzati.</p>
+                </div>
+
+                <h3 class="title">Il Viaggio nel Bosco Profondo</h3>
+                <p>Il bosco è antico e sacro. La strada è difficile, ma il giovane testimone vi guida, perché conosce i segreti di questo luogo.</p>
+
+                <div class="map">╔══════════════════════════════════════════════════════════════╗
+║              BOSCO PROFONDO - IL CAMMINO VERSO LA VERITÀ      ║
+╠══════════════════════════════════════════════════════════════╣
+║                                                              ║
+║        🌲        🌲         🌲        🌲                      ║
+║      🌲  🌲    🌲  🌲     🌲  🌲    🌲  🌲                    ║
+║                                                              ║
+║                   [BIVIO DELLA PAURA]                        ║
+║                         |                                    ║
+║              [TERRITORIO DEL PROTETTORE]                     ║
+║                         |                                    ║
+║     🌳   🌳   🌳   🌳   [BOSCO SACRO]   🌳   🌳   🌳         ║
+║                         |                                    ║
+║                  ╔═══════════════╗                           ║
+║                  ║  CASCATA DELLA║                           ║
+║                  ║  MEMORIA ~~~~~║                           ║
+║                  ║               ║                           ║
+║                  ╚═══════════════╝                           ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝</div>
+
+                <h3 class="subtitle-text">Al Bivio</h3>
+                <p>Il giovane testimone si ferma, tremando. "Ho paura. Non ho mai avuto il coraggio di venire qui da solo. Voi... voi credete veramente che possa guarire?"</p>
+
+                <h3 class="subtitle-text">L'Incontro</h3>
+                <div class="narrative">
+                    Alla Cascata della Memoria, vedete l'Artigiano della Forgia. È una figura grande e forte, seduto su una roccia, che guarda le acque scorrere. Le mani sono sporche di fuliggine. Gli occhi sono pieni di dolore - non di rabbia, ma di un'angoscia così profonda che sembra abissale. Quando vi vede, una mano va a stringere un martello annerito dal fuoco. Non è un gesto di violenza - è un gesto di disperazione, come se fosse l'unica cosa che lo/la ancora al mondo.
+                </div>
+
+                <h3 class="subtitle-text">Il Dialogo</h3>
+                <p>L'Artigiano della Forgia non è un nemico da combattere. È una persona tormentata che ha bisogno di essere ascoltata. Potete parlargli. Potete porre domande. Potete offrire un ascolto genuino e compassionevole.</p>
+
+                <div class="expandable">
+                    <button class="expandable-header" onclick="toggleExpand(this)">
+                        <span class="expandable-icon">▼</span>
+                        <span>Ciò che scoprirete</span>
+                    </button>
+                    <div class="expandable-body">
+                        <p>La Persona Amata era qualcuno di straordinario - qualcuno che amava aiutare gli altri, che curava i malati, che portava speranza. Sono morti un anno fa mentre servivano il villaggio.</p>
+                        <p style="margin-top: 1rem;">L'Artigiano della Forgia si sente responsabile. Avrebbe dovuto proteggerli. Avrebbe dovuto salvarli. Ma non poteva. E questo dolore è diventato una prigione.</p>
+                        <p style="margin-top: 1rem;">La distruzione del villaggio era un modo per punire se stesso, per dire al mondo quanto era grande il dolore. Era un modo di morire senza davvero morire.</p>
+                    </div>
+                </div>
+
+                <h3 class="subtitle-text">La Domanda Cruciale</h3>
+                <div class="narrative">
+                    Con lacrime agli occhi, l'Artigiano della Forgia vi pone una domanda che viene dal profondo dell'anima: "Se le cose non possono tornare come erano, allora a che serve ricostruire?"
+                </div>
+
+                <p style="margin-top: 2rem; color: var(--light-gold);">Come risponderete? Quali parole porteranno guarigione a questo cuore spezzato?</p>
+            </div>
+
+            <!-- SCENA 4: LA REDENZIONE -->
+            <div id="scene4" class="section">
+                <div class="section-header">
+                    <div class="section-number">Il Nuovo Inizio</div>
+                    <h2>La Redenzione</h2>
+                    <p>L'Artigiano della Forgia ha scelto di tornare. Ora lavora insieme a voi e ai villagers per completare la ricostruzione. Il villaggio non si guarisce singolarmente, ma insieme.</p>
+                </div>
+
+                <h3 class="title">I Giorni della Trasformazione</h3>
+
+                <div class="expandable">
+                    <button class="expandable-header" onclick="toggleExpand(this)">
+                        <span class="expandable-icon">▼</span>
+                        <span>Giorni 1-2: Le Mani che Ricostruiscono</span>
+                    </button>
+                    <div class="expandable-body">
+                        <p>L'Artigiano della Forgia aiuta attivamente. È cauto/a, ma presente. Le mani che hanno bruciato ora ricostruiscono. Ogni mattone posato è un atto di espiazione e guarigione. Il giovane testimone sta sempre accanto, offrendo conforto e speranza.</p>
+                    </div>
+                </div>
+
+                <div class="expandable">
+                    <button class="expandable-header" onclick="toggleExpand(this)">
+                        <span class="expandable-icon">▼</span>
+                        <span>Giorno 3: L'Abbraccio Pubblico</span>
+                    </button>
+                    <div class="expandable-body">
+                        <p>La Guida del Villaggio si avvicina all'Artigiano della Forgia davanti a tutto il villaggio. Gli occhi della comunità sono puntati su di loro. E poi... un abbraccio. Un abbraccio che dice più di mille parole. Il perdono è pubblico, autentico, incondizionato. Il villaggio vede e impara che la guarigione è possibile.</p>
+                    </div>
+                </div>
+
+                <div class="expandable">
+                    <button class="expandable-header" onclick="toggleExpand(this)">
+                        <span class="expandable-icon">▼</span>
+                        <span>Giorno 4: La Festa della Riconciliazione</span>
+                    </button>
+                    <div class="expandable-body">
+                        <p>Il villaggio organizza una grande festa sotto le stelle. Tavole piene di cibo, musica, danza, risa - cose che non si sentivano da un anno. È una celebrazione della guarigione collettiva, della resurrezione della comunità, della memoria della Persona Amata che è sempre presente.</p>
+                        <p style="margin-top: 1rem;">In questo momento, ogni pellegrino riceve un regalo dal villaggio - un oggetto che rappresenta il vostro contributo alla guarigione di Vallechiara.</p>
+                    </div>
+                </div>
+
+                <h3 class="subtitle-text">Il Nuovo Vallechiara</h3>
+                <div class="narrative">
+                    Mentre il sole sorge sul villaggio ricostruito, vedete Vallechiara come era prima - ma migliore. Non solo le case sono riparate, ma il cuore del villaggio è guarito. L'Artigiano della Forgia lavora alla sua forgia, creando bellissimi oggetti per il bene della comunità. Il giovane testimone aiuta i bambini a seminare nel nuovo orto. Le case brillano, gli orti fioriscono, il mulino muove l'acqua.
+
+                    E voi... voi siete cambiati. Avete imparato che la vera vittoria non è sconfiggere i nemici, ma guarirli. Che la speranza è più forte della disperazione. Che l'amore trasforma il dolore in bellezza.
+                </div>
+
+                <h3 class="subtitle-text">Il Vostro Lascito</h3>
+                <p>Vallechiara non vi dimenticherà. Tornerete a casa come Pellegrini di Luce - non per la gloria, ma perché avete portato vera luce in un luogo di oscurità. Avete insegnato una lezione che il villaggio non dimenticherà mai: che il perdono è più forte della vendetta, che la comunità è più forte del dolore individuale, e che la guarigione è sempre possibile.</p>
+            </div>
+
+            <div class="divider">✦ ✦ ✦</div>
+
+        </div>
+
+        <footer>
+            <p style="font-family: 'Cinzel', serif; font-size: 1.3rem;">VALLECHIARA</p>
+            <div class="footer-divider">✦ ✦ ✦</div>
+            <p>Una storia di guarigione, speranza e redenzione</p>
+            <p class="quote">"La vera vittoria è guarire i cuori, non sconfiggere i nemici."</p>
+            <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--accent-green);">Che il vostro viaggio sia pieno di speranza</p>
+        </footer>
+    </div>
+
+    <script>
+        const scenes = ['scene1', 'scene2', 'scene3', 'scene4'];
+
+        function showScene(index) {
+            scenes.forEach((id, i) => {
+                const scene = document.getElementById(id);
+                if (i === index) {
+                    scene.classList.add('active');
+                } else {
+                    scene.classList.remove('active');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach((link, i) => {
+                if (i === index) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleExpand(button) {
+            const expandable = button.parentElement;
+            expandable.classList.toggle('active');
+        }
+
+        document.querySelectorAll('nav a').forEach((link, index) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showScene(index);
+            });
+        });
+    </script>
+</body>
+</html>
